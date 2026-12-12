@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5ec8ff"/>
+      <stop offset="0.6" stop-color="#a9e4ff"/>
+      <stop offset="1" stop-color="#d8f4ff"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3fb6e8"/>
+      <stop offset="1" stop-color="#1c86c9"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ad85a"/>
+      <stop offset="1" stop-color="#55b33b"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fcb4c"/>
+      <stop offset="1" stop-color="#3f9a33"/>
+    </linearGradient>
+    <radialGradient id="sunglow">
+      <stop offset="0" stop-color="#fff59d"/>
+      <stop offset="0.5" stop-color="#ffe066" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+    </radialGradient>
+    <g id="cloud">
+      <ellipse cx="0" cy="0" rx="70" ry="30" fill="#ffffff"/>
+      <ellipse cx="-40" cy="8" rx="45" ry="24" fill="#ffffff"/>
+      <ellipse cx="45" cy="10" rx="50" ry="22" fill="#ffffff"/>
+      <ellipse cx="10" cy="-18" rx="42" ry="26" fill="#ffffff"/>
+    </g>
+    <g id="tree">
+      <rect x="-5" y="-6" width="10" height="26" rx="3" fill="#8d6e63"/>
+      <circle cx="0" cy="-22" r="24" fill="#43a047"/>
+      <circle cx="-12" cy="-12" r="15" fill="#4caf50"/>
+      <circle cx="12" cy="-14" r="15" fill="#66bb6a"/>
+    </g>
+    <g id="pine">
+      <rect x="-4" y="-4" width="8" height="18" fill="#795548"/>
+      <path d="M0 -60 L24 -4 L-24 -4 Z" fill="#2e7d32"/>
+      <path d="M0 -40 L20 6 L-20 6 Z" fill="#388e3c"/>
+    </g>
+  </defs>
+
+  <!-- sky, sun, clouds -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1380" cy="150" r="190" fill="url(#sunglow)"/>
+  <circle cx="1380" cy="150" r="70" fill="#ffd54f"/>
+  <circle cx="1380" cy="150" r="56" fill="#ffe082"/>
+  <use href="#cloud" x="220" y="120"/>
+  <use href="#cloud" x="640" y="80" transform="scale(0.8)"/>
+  <use href="#cloud" x="1050" y="210"/>
+  <use href="#cloud" x="1650" y="380" transform="scale(0.6)"/>
+
+  <!-- hot air balloon -->
+  <g transform="translate(470 230)">
+    <path d="M-45 0 C-45 -70 45 -70 45 0 C45 35 15 55 8 70 L-8 70 C-15 55 -45 35 -45 0 Z" fill="#ff7043"/>
+    <path d="M-15 -52 C-25 -20 -20 30 -8 70 L8 70 C20 30 25 -20 15 -52 C5 -56 -5 -56 -15 -52 Z" fill="#ffca28"/>
+    <line x1="-8" y1="70" x2="-10" y2="88" stroke="#6d4c41" stroke-width="2"/>
+    <line x1="8" y1="70" x2="10" y2="88" stroke="#6d4c41" stroke-width="2"/>
+    <rect x="-13" y="88" width="26" height="18" rx="3" fill="#8d6e63"/>
+  </g>
+
+  <!-- floating times-table bubbles -->
+  <g font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="bold" text-anchor="middle">
+    <g transform="translate(130 330)"><circle r="44" fill="#ffffff" fill-opacity="0.85"/><text y="13" font-size="38" fill="#e53935">3×4</text></g>
+    <g transform="translate(860 300)"><circle r="36" fill="#ffffff" fill-opacity="0.85"/><text y="12" font-size="34" fill="#1e88e5">7×2</text></g>
+    <g transform="translate(1520 380)"><circle r="40" fill="#ffffff" fill-opacity="0.85"/><text y="13" font-size="36" fill="#8e24aa">5×5</text></g>
+    <g transform="translate(330 470)"><circle r="30" fill="#ffffff" fill-opacity="0.85"/><text y="11" font-size="30" fill="#fb8c00">12</text></g>
+    <g transform="translate(1240 300)"><circle r="30" fill="#ffffff" fill-opacity="0.85"/><text y="11" font-size="30" fill="#43a047">×</text></g>
+  </g>
+
+  <!-- far islands -->
+  <path d="M0 560 C80 470 200 480 280 540 L280 600 L0 600 Z" fill="#9fd9a8"/>
+  <path d="M1120 560 C1200 500 1320 505 1400 560 Z" fill="#a5d6a7"/>
+  <!-- mountains island (left) with snow -->
+  <path d="M-20 600 L110 360 L190 470 L260 380 L380 600 Z" fill="#8fa3ad"/>
+  <path d="M110 360 L140 415 L122 410 L104 425 L86 405 Z" fill="#ffffff"/>
+  <path d="M260 380 L290 435 L272 430 L252 442 L238 425 Z" fill="#ffffff"/>
+
+  <!-- sea -->
+  <rect y="580" width="1600" height="320" fill="url(#sea)"/>
+  <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M60 640 q25 -12 50 0 t50 0"/>
+    <path d="M420 700 q25 -12 50 0 t50 0"/>
+    <path d="M1280 660 q25 -12 50 0 t50 0"/>
+    <path d="M980 820 q25 -12 50 0 t50 0"/>
+    <path d="M180 840 q25 -12 50 0 t50 0"/>
+    <path d="M1480 760 q25 -12 50 0 t50 0"/>
+  </g>
+
+  <!-- rocket island (right) -->
+  <path d="M1180 640 C1240 560 1460 560 1560 640 C1500 680 1260 690 1180 640 Z" fill="#f2df9b"/>
+  <path d="M1200 630 C1260 575 1440 575 1530 630 Z" fill="url(#hill2)"/>
+  <rect x="1380" y="560" width="70" height="14" rx="4" fill="#9e9e9e"/>
+  <g transform="translate(1415 560)">
+    <path d="M-16 0 L-16 -120 C-16 -150 0 -175 0 -175 C0 -175 16 -150 16 -120 L16 0 Z" fill="#ffffff"/>
+    <path d="M0 -175 C0 -175 16 -150 16 -128 L-16 -128 C-16 -150 0 -175 0 -175 Z" fill="#e53935"/>
+    <circle cy="-92" r="8" fill="#4fc3f7" stroke="#90a4ae" stroke-width="3"/>
+    <path d="M-16 -30 L-34 6 L-16 0 Z" fill="#e53935"/>
+    <path d="M16 -30 L34 6 L16 0 Z" fill="#e53935"/>
+    <rect x="-16" y="-52" width="32" height="8" fill="#1e88e5"/>
+  </g>
+  <rect x="1455" y="440" width="10" height="120" fill="#ef5350"/>
+  <rect x="1440" y="470" width="30" height="5" fill="#ef5350"/>
+  <rect x="1440" y="510" width="30" height="5" fill="#ef5350"/>
+
+  <!-- bridge from main island to rocket island -->
+  <g>
+    <rect x="980" y="602" width="230" height="12" fill="#bdbdbd"/>
+    <rect x="980" y="598" width="230" height="5" fill="#eceff1"/>
+    <rect x="1020" y="612" width="10" height="40" fill="#9e9e9e"/>
+    <rect x="1090" y="612" width="10" height="40" fill="#9e9e9e"/>
+    <rect x="1160" y="612" width="10" height="40" fill="#9e9e9e"/>
+    <path d="M985 600 Q1095 520 1205 600" stroke="#1e88e5" stroke-width="6" fill="none"/>
+    <g stroke="#1e88e5" stroke-width="3">
+      <line x1="1040" y1="600" x2="1040" y2="566"/>
+      <line x1="1095" y1="600" x2="1095" y2="560"/>
+      <line x1="1150" y1="600" x2="1150" y2="566"/>
+    </g>
+    <!-- a little car on the bridge -->
+    <g transform="translate(1100 588)">
+      <rect x="-22" y="-6" width="44" height="14" rx="5" fill="#fdd835"/>
+      <rect x="-12" y="-16" width="24" height="12" rx="4" fill="#fbc02d"/>
+      <rect x="-9" y="-14" width="18" height="8" rx="2" fill="#b3e5fc"/>
+      <circle cx="-12" cy="9" r="5" fill="#263238"/>
+      <circle cx="12" cy="9" r="5" fill="#263238"/>
+    </g>
+  </g>
+
+  <!-- main island -->
+  <path d="M300 690 C380 560 900 540 1010 610 C1060 650 1010 700 900 720 C700 760 420 750 300 690 Z" fill="#f2df9b"/>
+  <path d="M320 670 C420 520 700 470 860 520 C940 545 1000 580 990 620 C900 660 520 690 320 670 Z" fill="url(#hill)"/>
+  <path d="M520 560 C600 470 760 470 830 540 C760 560 600 575 520 560 Z" fill="#7cc85a"/>
+
+  <!-- town: houses -->
+  <g>
+    <g transform="translate(520 600)">
+      <rect x="-28" y="-40" width="56" height="40" fill="#fff3e0"/>
+      <path d="M-34 -40 L0 -70 L34 -40 Z" fill="#e53935"/>
+      <rect x="-8" y="-22" width="16" height="22" fill="#8d6e63"/>
+      <rect x="-22" y="-32" width="10" height="10" fill="#81d4fa"/>
+    </g>
+    <g transform="translate(610 585)">
+      <rect x="-30" y="-48" width="60" height="48" fill="#e3f2fd"/>
+      <path d="M-36 -48 L0 -80 L36 -48 Z" fill="#1e88e5"/>
+      <rect x="-8" y="-24" width="16" height="24" fill="#6d4c41"/>
+      <rect x="12" y="-38" width="10" height="10" fill="#81d4fa"/>
+    </g>
+    <g transform="translate(700 590)">
+      <rect x="-26" y="-38" width="52" height="38" fill="#f3e5f5"/>
+      <path d="M-32 -38 L0 -66 L32 -38 Z" fill="#8e24aa"/>
+      <rect x="-7" y="-20" width="14" height="20" fill="#8d6e63"/>
+    </g>
+    <g transform="translate(790 600)">
+      <rect x="-24" y="-36" width="48" height="36" fill="#e8f5e9"/>
+      <path d="M-30 -36 L0 -62 L30 -36 Z" fill="#fb8c00"/>
+      <rect x="-7" y="-19" width="14" height="19" fill="#6d4c41"/>
+    </g>
+    <!-- skyscrapers in the distance -->
+    <rect x="860" y="470" width="34" height="110" fill="#90a4ae"/>
+    <rect x="900" y="440" width="40" height="140" fill="#78909c"/>
+    <rect x="946" y="490" width="30" height="90" fill="#b0bec5"/>
+    <g fill="#e1f5fe">
+      <rect x="868" y="485" width="8" height="8"/><rect x="880" y="485" width="8" height="8"/>
+      <rect x="868" y="505" width="8" height="8"/><rect x="880" y="505" width="8" height="8"/>
+      <rect x="908" y="455" width="10" height="10"/><rect x="924" y="455" width="10" height="10"/>
+      <rect x="908" y="480" width="10" height="10"/><rect x="924" y="480" width="10" height="10"/>
+      <rect x="908" y="505" width="10" height="10"/><rect x="924" y="505" width="10" height="10"/>
+      <rect x="952" y="505" width="7" height="7"/><rect x="963" y="505" width="7" height="7"/>
+    </g>
+  </g>
+  <!-- trees -->
+  <use href="#tree" x="420" y="640"/>
+  <use href="#tree" x="460" y="610"/>
+  <use href="#tree" x="840" y="620"/>
+  <use href="#tree" x="660" y="630"/>
+  <use href="#pine" x="380" y="650"/>
+  <use href="#pine" x="560" y="640"/>
+  <!-- windmill -->
+  <g transform="translate(760 500)">
+    <rect x="-6" y="0" width="12" height="60" fill="#eceff1"/>
+    <g fill="#ffffff" stroke="#b0bec5" stroke-width="2">
+      <rect x="-3" y="-48" width="6" height="48"/>
+      <rect x="-3" y="-48" width="6" height="48" transform="rotate(120)"/>
+      <rect x="-3" y="-48" width="6" height="48" transform="rotate(240)"/>
+    </g>
+    <circle r="5" fill="#90a4ae"/>
+  </g>
+  <!-- road with a red car -->
+  <path d="M360 680 C500 650 760 650 990 620" stroke="#616161" stroke-width="16" fill="none"/>
+  <path d="M360 680 C500 650 760 650 990 620" stroke="#ffffff" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+  <g transform="translate(600 652) rotate(-3)">
+    <rect x="-22" y="-8" width="44" height="14" rx="5" fill="#e53935"/>
+    <rect x="-12" y="-18" width="24" height="12" rx="4" fill="#c62828"/>
+    <rect x="-9" y="-16" width="18" height="8" rx="2" fill="#b3e5fc"/>
+    <circle cx="-12" cy="7" r="5" fill="#263238"/>
+    <circle cx="12" cy="7" r="5" fill="#263238"/>
+  </g>
+
+  <!-- sail boat -->
+  <g transform="translate(240 760)">
+    <path d="M-50 0 L50 0 L36 22 L-36 22 Z" fill="#8d6e63"/>
+    <rect x="-3" y="-110" width="6" height="110" fill="#5d4037"/>
+    <path d="M5 -105 L60 -10 L5 -10 Z" fill="#ffffff"/>
+    <path d="M-5 -90 L-48 -10 L-5 -10 Z" fill="#ffca28"/>
+    <path d="M0 -110 L22 -102 L0 -96 Z" fill="#e53935"/>
+  </g>
+  <!-- speedboat -->
+  <g transform="translate(1250 780)">
+    <path d="M-48 0 L44 0 L60 -14 L-40 -14 Z" fill="#ffffff"/>
+    <path d="M-48 0 L44 0 L36 10 L-42 10 Z" fill="#1e88e5"/>
+    <rect x="-10" y="-28" width="30" height="14" rx="4" fill="#4fc3f7"/>
+    <path d="M-60 6 q-20 -4 -40 0" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- seagulls -->
+  <g stroke="#37474f" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M1000 140 q10 -10 20 0 q10 -10 20 0"/>
+    <path d="M1060 170 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M300 230 q8 -8 16 0 q8 -8 16 0"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4MzM2M2I4Yi0wZDMyLTQzZWYtOWZjMi1iNzFiNzYwYTk3YjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDwymkq7fngaKtEFe0tQcEYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZjhmMWQ1Yi03ZGJmLTQ4OTgtODA4Zi0zNjkzNTlhNzM1ZGNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNobC3T8efT/yFOoLLAYUw0JwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggk+8KIhpp+JryyYmU2HwaAXcfTzagNXQ655zSgaUMT0+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEWuHLMp9mqPJE0MAlqQUWUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIC/foORpRuVtR2HWo6lKnet8wuRR1oEzjHkoCvbt+zKgZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSxcZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjgzMzYzYjhiLTBkMzItNDNlZi05ZmMyLWI3MWI3NjBhOTdiMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYxZjE5MGYxLWUxYjctNDQzMS04YmRhLTVkNDk4NDdjOTg1YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCT7woiGmn4mvLJiZTYfBoBdx9PNqA1dDrnnNKBpQxPT6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgge8KpqSa7uZbsCGzBzyl752YiGBBhNkk54Kj5DHzJQ6OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggZjGrwd1OTiUIdSkd79xXYupBuVjYbhAvjvC6y1bcPQ10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGYmvfD6PVjyWe18K8Zg80OUJlyAfrP+mVjelyQT8Mf8fSfOXY4LZc+Jvbnd+nQ6fgBlbNlIKTer6T++1pLl87o=</c2pa:manifest></metadata></svg>

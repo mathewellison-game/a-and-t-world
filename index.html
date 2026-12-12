@@ -1,220 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>A and T World</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://australia-southeast1-a-and-t-world.cloudfunctions.net; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>A and T World</title>
+<link rel="icon" href="play/index.icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
 
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
+<main>
+  <h1 class="logo" aria-label="A and T World">
+    <span class="c1">A</span> <span class="c2">and</span> <span class="c3">T</span> <span class="c4">World</span>
+  </h1>
 
-#canvas {
-	display: block;
-}
+  <!-- ============================== home -->
+  <section id="home" class="view home">
+    <p class="tag">Explore the islands. Master your times tables.</p>
+    <div class="choices">
+      <button class="big child" data-go="child-login"><span class="emoji">🧒</span>Children<small>Log in with your name and PIN</small></button>
+      <button class="big parent" data-go="parent-login"><span class="emoji">👪</span>Grown-ups<small>Parents and guardians</small></button>
+    </div>
+    <p class="foot"><a href="#" data-go="privacy">Privacy</a></p>
+  </section>
 
-#canvas:focus {
-	outline: none;
-}
+  <!-- ============================== parent log in -->
+  <section id="parent-login" class="view card" hidden>
+    <h2>Grown-ups: log in</h2>
+    <label>Email <input id="pl-email" type="email" autocomplete="username" maxlength="128"></label>
+    <label>Password <input id="pl-pass" type="password" autocomplete="current-password" maxlength="128"></label>
+    <label class="tick"><input id="pl-keep" type="checkbox"> Keep me logged in on this device</label>
+    <p class="msg" id="pl-msg" role="status"></p>
+    <div class="row">
+      <button class="btn" data-go="home">Back</button>
+      <button class="btn primary" id="pl-go">Log in</button>
+    </div>
+    <div class="row small">
+      <button class="link" data-go="parent-signup">Create a parent account</button>
+      <button class="link" id="pl-forgot">Forgot password?</button>
+    </div>
+  </section>
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
+  <!-- ============================== parent sign up -->
+  <section id="parent-signup" class="view card" hidden>
+    <h2>Create a parent account</h2>
+    <label>Your email <input id="ps-email" type="email" autocomplete="email" maxlength="128"></label>
+    <label>Password <span class="hint">at least 10 characters, letters and numbers</span>
+      <input id="ps-pass" type="password" autocomplete="new-password" maxlength="128"></label>
+    <label>Password again <input id="ps-pass2" type="password" autocomplete="new-password" maxlength="128"></label>
+    <label class="tick"><input id="ps-agree" type="checkbox"> I'm the parent or guardian, and I've read the <a href="#" data-go="privacy">privacy note</a></label>
+    <p class="msg" id="ps-msg" role="status"></p>
+    <div class="row">
+      <button class="btn" data-go="parent-login">Back</button>
+      <button class="btn primary" id="ps-go">Create account</button>
+    </div>
+  </section>
 
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
+  <!-- ============================== verify email -->
+  <section id="verify" class="view card" hidden>
+    <h2>Check your email</h2>
+    <p>We've sent a link to <b id="v-email"></b>.</p>
+    <p>Open the email and click the link to confirm it's you, then press the button below.
+       Can't see it? Look in your junk or spam folder, and move it to your inbox before clicking.</p>
+    <p class="msg" id="v-msg" role="status"></p>
+    <div class="row">
+      <button class="btn primary" id="v-done">I've clicked the link</button>
+    </div>
+    <div class="row small">
+      <button class="link" id="v-again">Send the email again</button>
+      <button class="link" data-go="parent-login">Back to log in</button>
+    </div>
+  </section>
 
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
+  <!-- ============================== parent dashboard -->
+  <section id="dashboard" class="view card wide" hidden>
+    <div class="dash-top">
+      <h2>Your family</h2>
+      <span class="who" id="d-email"></span>
+    </div>
+    <p class="msg" id="d-msg" role="status"></p>
+    <div id="d-kids" class="kids"></div>
+    <p class="empty" id="d-empty" hidden>No children yet. Add one below - they'll use their name and PIN to log in.</p>
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
+    <details class="add" id="d-add">
+      <summary>+ Add a child</summary>
+      <label>Name or nickname <span class="hint">2-16 letters or numbers, no spaces. This is what they type to log in.</span>
+        <input id="a-name" type="text" autocomplete="off" maxlength="16" spellcheck="false"></label>
+      <div class="pins">
+        <label>4-number PIN <input id="a-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password"></label>
+        <label>PIN again <input id="a-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password"></label>
+      </div>
+      <p class="lbl">Times tables to practise</p>
+      <div class="tables" id="a-tables"></div>
+      <div class="row small">
+        <button class="link" data-tables="a-tables" data-set="all">All</button>
+        <button class="link" data-tables="a-tables" data-set="easy">Easy (2, 5, 10)</button>
+        <button class="link" data-tables="a-tables" data-set="none">None</button>
+      </div>
+      <p class="msg" id="a-msg" role="status"></p>
+      <div class="row"><button class="btn primary" id="a-go">Add child</button></div>
+    </details>
 
-#status-splash.show-image--false {
-	display: none;
-}
+    <div class="soon">
+      <b>Coming soon:</b> how long each child has played, and time limits.
+    </div>
 
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
+    <div class="row small">
+      <button class="link" id="d-out">Log out</button>
+      <button class="link" data-go="privacy">Privacy</button>
+      <button class="link danger" id="d-delete">Delete my account</button>
+    </div>
+  </section>
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
+  <!-- ============================== edit one child -->
+  <section id="edit-child" class="view card" hidden>
+    <h2 id="e-title">Child</h2>
+    <p class="lbl">Times tables to practise</p>
+    <div class="tables" id="e-tables"></div>
+    <div class="row small">
+      <button class="link" data-tables="e-tables" data-set="all">All</button>
+      <button class="link" data-tables="e-tables" data-set="easy">Easy (2, 5, 10)</button>
+      <button class="link" data-tables="e-tables" data-set="none">None</button>
+    </div>
+    <div class="row"><button class="btn primary" id="e-save-tables">Save times tables</button></div>
+    <hr>
+    <p class="lbl">Change PIN <span class="hint">also unlocks them if they've been locked out</span></p>
+    <div class="pins">
+      <label>New PIN <input id="e-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password"></label>
+      <label>PIN again <input id="e-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password"></label>
+    </div>
+    <div class="row"><button class="btn" id="e-save-pin">Change PIN</button></div>
+    <p class="msg" id="e-msg" role="status"></p>
+    <hr>
+    <div class="row">
+      <button class="btn" data-go="dashboard">Back</button>
+      <button class="btn danger" id="e-delete">Delete this child</button>
+    </div>
+  </section>
 
-#status-progress, #status-notice {
-	display: none;
-}
+  <!-- ============================== child log in -->
+  <section id="child-login" class="view card kid" hidden>
+    <h2>Hello! Who's playing?</h2>
+    <label>Your name <input id="cl-name" type="text" autocomplete="off" maxlength="16" spellcheck="false" autocapitalize="off"></label>
+    <label>Your PIN <input id="cl-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
+    <p class="msg" id="cl-msg" role="status"></p>
+    <div class="row">
+      <button class="btn" data-go="home">Back</button>
+      <button class="btn primary" id="cl-go">Log in</button>
+    </div>
+    <p class="hint center">Forgotten your PIN? Ask a grown-up to change it.</p>
+  </section>
 
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
+  <!-- ============================== child logged in -->
+  <section id="child-ok" class="view card kid" hidden>
+    <div class="star" aria-hidden="true">⭐</div>
+    <h2>Well done, <span id="co-name"></span>!</h2>
+    <p class="center">You're logged in.</p>
+    <div class="row"><button class="btn primary huge" id="co-enter">Enter game</button></div>
+    <div class="row small"><button class="link" id="co-out">Not you? Log out</button></div>
+  </section>
 
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+  <!-- ============================== privacy -->
+  <section id="privacy" class="view card" hidden>
+    <h2>Privacy</h2>
+    <p>A and T World keeps as little as possible:</p>
+    <ul>
+      <li><b>Grown-ups:</b> your email address and password, so you can log in. Passwords are handled by Google Firebase and are never seen or stored by us.</li>
+      <li><b>Children:</b> a name or nickname you choose, a 4-number PIN (stored only as a scrambled code that can't be turned back into the PIN), the times tables you pick, and their game progress.</li>
+      <li>Children's data is stored in Sydney, Australia, inside your account. Only you and that child can see it.</li>
+      <li>No adverts, no tracking, no selling of data, and no chat.</li>
+      <li>Please use a nickname, not a child's full real name.</li>
+      <li>You can delete a child, or your whole account and everything in it, at any time.</li>
+    </ul>
+    <div class="row"><button class="btn" id="pv-back">Back</button></div>
+  </section>
 
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81377772,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+  <noscript><p class="card">A and T World needs JavaScript switched on.</p></noscript>
+</main>
+</body>
 </html>
-
