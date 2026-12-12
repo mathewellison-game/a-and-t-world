@@ -14,6 +14,7 @@ const ALL_TABLES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const PARENT_KEY = "att.parent";   // parent refresh token (only if "keep me logged in")
 const CHILD_KEY = "att.child";     // child session for the game (this browser tab only)
 const MIN_PASSWORD = 10;
+const SITE = "https://www.aandtworld.com/";
 
 const $ = (id) => document.getElementById(id);
 
@@ -156,7 +157,7 @@ async function parentLogin() {
     $("pl-pass").value = "";
     if (!(await lookupParent())) {
       $("v-email").textContent = parent.email;
-      show("verify");
+      showVerify();
       return;
     }
     rememberParent();
@@ -196,12 +197,45 @@ async function parentSignup() {
     parent.keep = false;
     $("ps-pass").value = "";
     $("ps-pass2").value = "";
-    await post(AUTH + "sendOobCode?key=" + CFG.apiKey, { requestType: "VERIFY_EMAIL", idToken: parent.idToken });
+    await sendVerifyEmail(parent.idToken);
     $("v-email").textContent = email;
-    show("verify");
+    showVerify();
   } catch (e) {
     say("ps-msg", friendly(e));
   }
+}
+
+// Firebase's email link: afterwards its page offers a "Continue" button back to our site
+async function sendVerifyEmail(token) {
+  const body = { requestType: "VERIFY_EMAIL", idToken: token };
+  if (location.hostname.endsWith("aandtworld.com")) body.continueUrl = SITE;
+  await post(AUTH + "sendOobCode?key=" + CFG.apiKey, body);
+}
+
+// While the "check your email" page is open, keep checking quietly. Some mail services (like iCloud) open the
+// link to scan it, which confirms the email before the parent clicks - then Firebase's page says the link has
+// "expired". This way the parent is moved on automatically either way.
+let verifyTimer = 0;
+let verifyChecks = 0;
+function showVerify() {
+  show("verify");
+  clearInterval(verifyTimer);
+  verifyChecks = 0;
+  verifyTimer = setInterval(async () => {
+    if (current !== "verify" || ++verifyChecks > 180) {   // stop after 15 minutes or on leaving the page
+      clearInterval(verifyTimer);
+      return;
+    }
+    try {
+      await refreshParent();
+      if (await lookupParent()) {
+        clearInterval(verifyTimer);
+        rememberParent();
+        await openDashboard();
+        say("d-msg", "Email confirmed - welcome!", true);
+      }
+    } catch (e) { /* keep trying quietly */ }
+  }, 5000);
 }
 
 async function verifiedNow() {
@@ -220,7 +254,7 @@ async function verifiedNow() {
 
 async function resendVerify() {
   try {
-    await post(AUTH + "sendOobCode?key=" + CFG.apiKey, { requestType: "VERIFY_EMAIL", idToken: await parentToken() });
+    await sendVerifyEmail(await parentToken());
     say("v-msg", "Sent! Use the newest email - older links stop working.", true);
   } catch (e) {
     say("v-msg", friendly(e));
