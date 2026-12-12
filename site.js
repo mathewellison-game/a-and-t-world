@@ -2,6 +2,10 @@
 // Talks to Firebase over plain HTTPS (no third-party libraries). Nothing typed by anyone is ever put into the
 // page as HTML - only as text - so nobody can inject code through a name.
 "use strict";
+// Always use the secure https:// address (the game won't start without it, and logins need it).
+if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
 
 const CFG = {
   apiKey: "AIzaSyBeV1E7G2V5O80E2jAszzz1Fuvif2Yt3u8",

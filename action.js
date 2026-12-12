@@ -1,6 +1,10 @@
 // A & T World - the page the links in Firebase emails open (confirm email, reset password).
 // Nothing is used up until a person presses the button, so mail scanners that open links can't spoil them.
 "use strict";
+// Always use the secure https:// address (the game won't start without it, and logins need it).
+if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+}
 
 const API_KEY = "AIzaSyBeV1E7G2V5O80E2jAszzz1Fuvif2Yt3u8";
 const AUTH = "https://identitytoolkit.googleapis.com/v1/accounts:";
