@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://australia-southeast1-a-and-t-world.cloudfunctions.net; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>A and T World</title>
+<title>A &amp; T World</title>
 <link rel="icon" href="play/index.icon.png">
+<link rel="apple-touch-icon" href="play/index.apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A &amp; T World">
+<meta name="theme-color" content="#4fc3f7">
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
@@ -14,13 +20,14 @@
 <div class="bg" aria-hidden="true"></div>
 
 <main>
-  <h1 class="logo" aria-label="A and T World">
-    <span class="c1">A</span> <span class="c2">and</span> <span class="c3">T</span> <span class="c4">World</span>
+  <h1 class="logo" aria-label="A &amp; T World">
+    <span class="c1">A</span> <span class="c2">&amp;</span> <span class="c3">T</span> <span class="c4">World</span>
   </h1>
 
   <!-- ============================== home -->
   <section id="home" class="view home">
     <p class="tag">Explore the islands. Master your times tables.</p>
+    <p class="device-note" id="device-note">Best on iPad, tablet or computer.</p>
     <div class="choices">
       <button class="big child" data-go="child-login"><span class="emoji">🧒</span>Children<small>Log in with your name and PIN</small></button>
       <button class="big parent" data-go="parent-login"><span class="emoji">👪</span>Grown-ups<small>Parents and guardians</small></button>
@@ -167,10 +174,23 @@
     <div class="row small"><button class="link" id="co-out">Not you? Log out</button></div>
   </section>
 
+  <!-- ============================== phones -->
+  <section id="phone" class="view card kid" hidden>
+    <div class="star" aria-hidden="true">📱➜💻</div>
+    <h2>Grab a bigger screen!</h2>
+    <p class="center">A &amp; T World is made for <b>iPad</b>, <b>tablets</b> and <b>computers</b>, so the islands, buttons and
+       questions are big enough to enjoy. Please play on one of those.</p>
+    <p class="center hint">Grown-ups can still manage accounts on a phone.</p>
+    <div class="row">
+      <button class="btn" data-go="home">Back</button>
+      <button class="btn primary" data-go="parent-login">Grown-ups</button>
+    </div>
+  </section>
+
   <!-- ============================== privacy -->
   <section id="privacy" class="view card" hidden>
     <h2>Privacy</h2>
-    <p>A and T World keeps as little as possible:</p>
+    <p>A &amp; T World keeps as little as possible:</p>
     <ul>
       <li><b>Grown-ups:</b> your email address and password, so you can log in. Passwords are handled by Google Firebase and are never seen or stored by us.</li>
       <li><b>Children:</b> a name or nickname you choose, a 4-number PIN (stored only as a scrambled code that can't be turned back into the PIN), the times tables you pick, and their game progress.</li>
@@ -182,7 +202,7 @@
     <div class="row"><button class="btn" id="pv-back">Back</button></div>
   </section>
 
-  <noscript><p class="card">A and T World needs JavaScript switched on.</p></noscript>
+  <noscript><p class="card">A &amp; T World needs JavaScript switched on.</p></noscript>
 </main>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* A and T World - landing site */
+/* A & T World - landing site */
 :root {
   --ink: #263238;
   --soft: #607d8b;
@@ -44,7 +44,7 @@ main {
   text-shadow: 0 6px 0 rgba(0, 0, 0, 0.18), 0 10px 24px rgba(0, 0, 0, 0.15);
 }
 .logo .c1 { color: #ff6f00; }
-.logo .c2 { color: #8e24aa; font-size: 0.6em; }
+.logo .c2 { color: #8e24aa; font-size: 0.8em; }
 .logo .c3 { color: #1e88e5; }
 .logo .c4 { color: #43a047; }
 
@@ -203,3 +203,18 @@ details.add summary::-webkit-details-marker { display: none; }
 }
 
 a.btn { text-decoration: none; display: inline-block; }
+
+.device-note {
+  margin: -2vh 0 3vh;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+/* iPads and tablets: bigger touch targets */
+@media (pointer: coarse) {
+  .btn { padding: 14px 30px; font-size: 24px; }
+  .link { font-size: 19px; padding: 8px; }
+  label.tick input { width: 28px; height: 28px; }
+  .tables button { padding: 14px 0; }
+}

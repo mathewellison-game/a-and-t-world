@@ -1,4 +1,4 @@
-// A and T World - the page the links in Firebase emails open (confirm email, reset password).
+// A & T World - the page the links in Firebase emails open (confirm email, reset password).
 // Nothing is used up until a person presses the button, so mail scanners that open links can't spoil them.
 "use strict";
 
@@ -63,7 +63,7 @@ async function confirmEmail() {
   say("verify-msg", "Confirming...", true);
   try {
     await post("update", { oobCode: code });
-    finish("Email confirmed!", "Go back to A and T World and press \"I've clicked the link\", or log in as a grown-up.");
+    finish("Email confirmed!", "Go back to A & T World and press \"I've clicked the link\", or log in as a grown-up.");
   } catch (e) {
     const msg = problem(e);
     if (String(e.message).includes("OOB_CODE")) finish("Link not working", msg, false);
@@ -110,7 +110,7 @@ $("reset-go").addEventListener("click", saveNewPassword);
 $("reset-pass2").addEventListener("keydown", (ev) => { if (ev.key === "Enter") saveNewPassword(); });
 
 if (!code) {
-  finish("Nothing to do here", "This page is for the links in A and T World emails.", false);
+  finish("Nothing to do here", "This page is for the links in A & T World emails.", false);
 } else if (mode === "verifyEmail") {
   show("verify");
 } else if (mode === "resetPassword") {

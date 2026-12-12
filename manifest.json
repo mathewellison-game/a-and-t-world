@@ -1,0 +1,22 @@
+{
+  "name": "A & T World",
+  "short_name": "A & T World",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#4fc3f7",
+  "theme_color": "#4fc3f7",
+  "icons": [
+    {
+      "src": "play/index.apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "play/index.icon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}

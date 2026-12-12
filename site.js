@@ -1,4 +1,4 @@
-// A and T World - landing site: parent accounts, child accounts and child log-in.
+// A & T World - landing site: parent accounts, child accounts and child log-in.
 // Talks to Firebase over plain HTTPS (no third-party libraries). Nothing typed by anyone is ever put into the
 // page as HTML - only as text - so nobody can inject code through a name.
 "use strict";
@@ -458,6 +458,18 @@ async function deleteAccount() {
 
 // ---------------------------------------------------------------- children
 
+// ---------------------------------------------------------------- phones
+
+// The game is made for iPads, tablets and computers. iPads report themselves as a Mac with a touch screen, so they pass.
+function isPhone() {
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPod/.test(ua)) return true;
+  if (/Android/.test(ua) && /Mobile/.test(ua)) return true;
+  const touch = (navigator.maxTouchPoints || 0) > 0;
+  const short = Math.min(screen.width || 9999, screen.height || 9999);
+  return touch && short < 600;
+}
+
 async function childLogin() {
   const username = $("cl-name").value.trim();
   const pin = $("cl-pin").value;
@@ -499,6 +511,7 @@ function wire() {
       ev.preventDefault();
       const to = el.dataset.go;
       if (to === "dashboard") openDashboard();
+      else if (to === "child-login" && isPhone()) show("phone");
       else show(to);
     });
   });
@@ -518,7 +531,10 @@ function wire() {
   $("d-out").addEventListener("click", logOutParent);
   $("d-delete").addEventListener("click", (e) => busy(e.currentTarget, deleteAccount));
   $("cl-go").addEventListener("click", (e) => busy(e.currentTarget, childLogin));
-  $("co-enter").addEventListener("click", () => { window.location.href = "play/"; });
+  $("co-enter").addEventListener("click", () => {
+    if (isPhone()) show("phone");
+    else window.location.href = "play/";
+  });
   $("co-out").addEventListener("click", childLogout);
   // Enter key submits each form
   const enter = (inputId, buttonId) => $(inputId).addEventListener("keydown", (ev) => {
@@ -537,6 +553,7 @@ function wire() {
 
 async function start() {
   wire();
+  if (isPhone()) $("device-note").textContent = "Children play on an iPad, tablet or computer. Grown-ups can manage accounts here.";
   // a child already logged in on this tab (e.g. came back from the game)
   try {
     const c = JSON.parse(sessionStorage.getItem(CHILD_KEY) || "null");
